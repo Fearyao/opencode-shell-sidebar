@@ -46,7 +46,7 @@ function Services(props: { sessionID: string }) {
     setTimeout(() => {
       context.ui.dialog.show(() => <Details initialID={id} />)
       context.ui.dialog.set({ size: "large", centered: true })
-    }, 50)
+    }, 120)
   }
 
   return (
@@ -55,7 +55,7 @@ function Services(props: { sessionID: string }) {
         <text fg={context.theme.text.muted}>SERVICES</text>
         <For each={running()}>
           {(shell) => (
-            <box onMouseUp={() => open(shell.id)}>
+            <box onMouseDown={() => open(shell.id)}>
               <text fg={context.theme.text.base}>{`● ${label(shell)} ${elapsed(shell.time.started, now())}`}</text>
             </box>
           )}
@@ -145,7 +145,7 @@ function Details(props: { initialID: string }) {
       borderColor={context.theme.border.base}
       paddingLeft={1}
       paddingRight={1}
-      onMouseUp={() => run()}
+      onMouseDown={() => run()}
     >
       <text fg={context.theme.text.action[variant].base}>{title}</text>
       <text fg={context.theme.text.faint}>{hint}</text>
@@ -155,7 +155,7 @@ function Details(props: { initialID: string }) {
   return (
     <box flexDirection="column" gap={1} paddingLeft={2} paddingRight={2}>
       <box flexDirection="row" justifyContent="flex-end">
-        <box border borderColor={context.theme.border.base} paddingLeft={1} paddingRight={1} onMouseUp={close}>
+        <box border borderColor={context.theme.border.base} paddingLeft={1} paddingRight={1} onMouseDown={close}>
           <text fg={context.theme.text.muted}>esc</text>
         </box>
       </box>
