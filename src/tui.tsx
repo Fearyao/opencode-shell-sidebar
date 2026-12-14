@@ -128,6 +128,8 @@ function Details(props: { initialID: string }) {
     }
   }
 
+  const close = () => context.ui.dialog.clear()
+
   context.keymap.layer(() => ({
     mode: "global",
     commands: [
@@ -136,8 +138,6 @@ function Details(props: { initialID: string }) {
       { id: "shell-sidebar.close", title: "Close shell details", bind: "escape", run: close },
     ],
   }))
-
-  const close = () => context.ui.dialog.clear()
 
   const button = (title: string, hint: string, variant: "destructive" | "primary", run: () => void) => (
     <box
