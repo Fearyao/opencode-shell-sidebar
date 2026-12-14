@@ -133,8 +133,11 @@ function Details(props: { initialID: string }) {
     commands: [
       { id: "shell-sidebar.stop", title: "Stop shell service", bind: "ctrl+k", run: stop },
       { id: "shell-sidebar.restart", title: "Restart shell service", bind: "ctrl+r", run: restart },
+      { id: "shell-sidebar.close", title: "Close shell details", bind: "escape", run: close },
     ],
   }))
+
+  const close = () => context.ui.dialog.clear()
 
   const button = (title: string, hint: string, variant: "destructive" | "primary", run: () => void) => (
     <box
@@ -151,6 +154,12 @@ function Details(props: { initialID: string }) {
 
   return (
     <box flexDirection="column" gap={1} paddingLeft={2} paddingRight={2}>
+      <box flexDirection="row" justifyContent="flex-end">
+        <box border borderColor={context.theme.border.base} paddingLeft={1} paddingRight={1} onMouseUp={close}>
+          <text fg={context.theme.text.muted}>esc</text>
+        </box>
+      </box>
+
       <Show when={shell()} fallback={<text fg={context.theme.text.muted}>Service has exited.</text>}>
         {(current) => (
           <box flexDirection="column">
