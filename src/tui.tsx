@@ -42,8 +42,11 @@ function Services(props: { sessionID: string }) {
   })
 
   const open = (id: string) => {
-    context.ui.dialog.show(() => <Details initialID={id} />)
-    context.ui.dialog.set({ size: "large", centered: true })
+    // Defer past the whole click sequence, otherwise the dialog reads it as an outside click and closes.
+    setTimeout(() => {
+      context.ui.dialog.show(() => <Details initialID={id} />)
+      context.ui.dialog.set({ size: "large", centered: true })
+    }, 50)
   }
 
   return (
@@ -52,7 +55,7 @@ function Services(props: { sessionID: string }) {
         <text fg={context.theme.text.muted}>SERVICES</text>
         <For each={running()}>
           {(shell) => (
-            <box onMouseDown={() => open(shell.id)}>
+            <box onMouseUp={() => open(shell.id)}>
               <text fg={context.theme.text.base}>{`● ${label(shell)} ${elapsed(shell.time.started, now())}`}</text>
             </box>
           )}
@@ -139,7 +142,7 @@ function Details(props: { initialID: string }) {
       borderColor={context.theme.border.base}
       paddingLeft={1}
       paddingRight={1}
-      onMouseDown={() => run()}
+      onMouseUp={() => run()}
     >
       <text fg={context.theme.text.action[variant].base}>{title}</text>
       <text fg={context.theme.text.faint}>{hint}</text>
@@ -147,7 +150,7 @@ function Details(props: { initialID: string }) {
   )
 
   return (
-    <box flexDirection="column" gap={1}>
+    <box flexDirection="column" gap={1} paddingLeft={2} paddingRight={2}>
       <Show when={shell()} fallback={<text fg={context.theme.text.muted}>Service has exited.</text>}>
         {(current) => (
           <box flexDirection="column">
